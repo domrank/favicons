@@ -1,6 +1,9 @@
 name: Publish Release Snapshot
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -16,12 +19,12 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 20
 
@@ -36,21 +39,26 @@ jobs:
           release_dir="dist"
 
           if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
-            echo "tag already exists: ${tag}" >&2
-            exit 1
+            should_publish=false
+          else
+            should_publish=true
           fi
 
           echo "release_version=${release_version}" >>"$GITHUB_OUTPUT"
           echo "tag=${tag}" >>"$GITHUB_OUTPUT"
           echo "release_dir=${release_dir}" >>"$GITHUB_OUTPUT"
+          echo "should_publish=${should_publish}" >>"$GITHUB_OUTPUT"
 
       - name: Validate domains input
+        if: steps.snapshot.outputs.should_publish == 'true'
         run: npm run validate
 
       - name: Build collection
+        if: steps.snapshot.outputs.should_publish == 'true'
         run: npm run release
 
       - name: Verify staged metadata
+        if: steps.snapshot.outputs.should_publish == 'true'
         env:
           EXPECTED_TAG: ${{ steps.snapshot.outputs.tag }}
           RELEASE_DIR: ${{ steps.snapshot.outputs.release_dir }}
@@ -64,6 +72,7 @@ jobs:
           fi
 
       - name: Upload staged release artifact
+        if: steps.snapshot.outputs.should_publish == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: release-tree-${{ steps.snapshot.outputs.tag }}
@@ -71,6 +80,7 @@ jobs:
           retention-days: 7
 
       - name: Publish release branch and tag
+        if: steps.snapshot.outputs.should_publish == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_BRANCH: release
@@ -115,6 +125,7 @@ jobs:
           git push origin "refs/tags/${TAG}"
 
       - name: Create GitHub release
+        if: steps.snapshot.outputs.should_publish == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.snapshot.outputs.tag }}
@@ -129,8 +140,16 @@ jobs:
       - name: Write summary
         env:
           TAG: ${{ steps.snapshot.outputs.tag }}
+          SHOULD_PUBLISH: ${{ steps.snapshot.outputs.should_publish }}
         run: |
           {
+            if [ "${SHOULD_PUBLISH}" != "true" ]; then
+              echo "## Publish Skipped"
+              echo
+              echo "- Tag already exists: \`${TAG}\`"
+              exit 0
+            fi
+
             echo "## Published Snapshot"
             echo
             echo "- Branch: \`release\`"
