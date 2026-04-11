@@ -5,6 +5,7 @@ This repository publishes favicon snapshots keyed by domain.
 - `main` contains the collector, the canonical domain list, and GitHub Actions workflows.
 - `release` contains generated snapshot files only.
 - tags such as `v0.1.0` are the immutable public release identifiers.
+- the publish workflow creates both the git tag and the matching GitHub Release.
 
 ## How To Use
 
