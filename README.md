@@ -187,3 +187,5 @@ v<package.json.version>
 ```
 
 If the tag already exists, the publish workflow skips release creation.
+
+If a previously published domain fails to download during publish, the workflow keeps that domain's previous snapshot. If a newly added domain fails and no previous snapshot exists for it, the publish step fails.

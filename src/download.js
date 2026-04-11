@@ -1250,6 +1250,23 @@ async function saveDomainAssets(domain, assets, outputDir) {
   return folder;
 }
 
+async function restoreDomainAssets(domain, outputDir, fallbackIconsDir) {
+  if (!fallbackIconsDir) {
+    return null;
+  }
+  const [sourceFolder, manifest] = await inspectDomainFolder(domain, fallbackIconsDir);
+  if (!sourceFolder || !manifest) {
+    return null;
+  }
+
+  const folder = targetFolder(outputDir, domain);
+  await cleanupFlatFiles(outputDir, domain);
+  await deleteDomainFolder(folder);
+  await fs.mkdir(path.dirname(folder), { recursive: true });
+  await fs.cp(sourceFolder, folder, { recursive: true });
+  return folder;
+}
+
 export async function loadFolderManifest(folder, domain) {
   const manifestPath = folderManifestPath(folder);
   if (!(await pathExists(manifestPath))) {
@@ -1410,11 +1427,13 @@ function parseDownloadArgs(argv) {
     allowPositionals: false,
     options: {
       domain: { type: "string", multiple: true, default: [] },
+      "fallback-root": { type: "string" },
       sample: { type: "boolean", default: false },
     },
   });
   return {
     domain: values.domain,
+    fallbackRoot: values["fallback-root"],
     sample: values.sample,
   };
 }
@@ -1422,6 +1441,7 @@ function parseDownloadArgs(argv) {
 export async function main(argv = []) {
   const args = parseDownloadArgs(argv);
   const inputPath = DEFAULT_INPUT_FILE;
+  const fallbackIconsDir = args.fallbackRoot ? path.join(args.fallbackRoot, "icons") : null;
   if (!(await pathExists(inputPath))) {
     console.log(`Input file not found: ${inputPath}`);
     return 1;
@@ -1463,11 +1483,21 @@ export async function main(argv = []) {
   await fs.rm(outputRoot, { recursive: true, force: true });
   await fs.mkdir(iconsDir, { recursive: true });
 
-  let success = 0;
+  let downloaded = 0;
+  let restored = 0;
   const indexedDomains = [];
+  const failedDomains = [];
   for (const domain of targetDomains) {
     const assets = await downloadIconAssets(domain);
     if (assets === null) {
+      const restoredFolder = await restoreDomainAssets(domain, iconsDir, fallbackIconsDir);
+      if (restoredFolder) {
+        console.log(`[keep] ${domain} -> ${relativeFolderPath(restoredFolder)} (previous snapshot)`);
+        indexedDomains.push(domain);
+        restored += 1;
+        continue;
+      }
+      failedDomains.push(domain);
       continue;
     }
 
@@ -1475,13 +1505,16 @@ export async function main(argv = []) {
     const savedFolder = await saveDomainAssets(domain, assets, iconsDir);
     console.log(`[ok] ${domain} -> ${relativeFolderPath(savedFolder)} (${assets.length} icons)`);
     indexedDomains.push(domain);
-    success += 1;
+    downloaded += 1;
   }
 
   const indexMetadata = buildIndexMetadata(indexedDomains, releaseVersion, path.basename(iconsDir));
   await writeIndexMetadataFile(indexMetadata, indexPath);
   console.log(`[index] ${relativeFolderPath(indexPath)} (${indexedDomains.length} domains)`);
 
-  console.log(`Done. Success: ${success}/${targetDomains.length}`);
-  return success === targetDomains.length ? 0 : 1;
+  if (failedDomains.length > 0) {
+    printIssueBlock("Unresolved download failures:", failedDomains);
+  }
+  console.log(`Done. Downloaded: ${downloaded}, kept: ${restored}, failed: ${failedDomains.length}/${targetDomains.length}`);
+  return failedDomains.length === 0 ? 0 : 1;
 }
