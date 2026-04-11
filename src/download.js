@@ -90,11 +90,18 @@ function printIssueBlock(title, issues) {
 export function extractHost(entry) {
   try {
     const parsed = new URL(entry.includes("://") ? entry : `https://${entry}`);
-    const host = (parsed.host || parsed.pathname.split("/", 1)[0] || "")
+    const host = (parsed.hostname || parsed.pathname.split("/", 1)[0] || "")
       .trim()
       .replace(/^\.+|\.+$/g, "")
       .toLowerCase();
-    return host || null;
+    if (!host) {
+      return null;
+    }
+    const labels = host.split(".");
+    if (labels.some((label) => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) {
+      return null;
+    }
+    return host;
   } catch {
     return null;
   }

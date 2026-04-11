@@ -1,4 +1,4 @@
-name: Publish Release Snapshot
+name: Publish Snapshot
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: publish-release
+  group: publish
   cancel-in-progress: false
 
 jobs:
@@ -134,7 +134,7 @@ jobs:
 
           gh release create "${TAG}" \
             --verify-tag \
-            --title "Release ${TAG}" \
+            --title "${TAG}" \
             --notes "Published snapshot ${TAG}."
 
       - name: Write summary
