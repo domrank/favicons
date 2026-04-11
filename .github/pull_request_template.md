@@ -12,4 +12,4 @@
 - [ ] This PR is not intended to be published as a new release
 - [ ] This PR is intended for release and `package.json` `version` was bumped
 
-If this PR is intended for release, the `publish-release` workflow will publish `v<package.json.version>` after merge.
+If this PR is intended for release, merging to `main` will publish `v<package.json.version>` when that tag does not already exist.

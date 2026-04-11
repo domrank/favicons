@@ -5,7 +5,7 @@ This repository publishes favicon snapshots keyed by domain.
 - `main` contains the collector, the canonical domain list, and GitHub Actions workflows.
 - `release` contains generated snapshot files only.
 - tags such as `v0.1.0` are the immutable public release identifiers.
-- the publish workflow creates both the git tag and the matching GitHub Release.
+- pushes to `main` publish a new tag and matching GitHub Release when `package.json.version` is new.
 
 ## How To Use
 
@@ -177,7 +177,7 @@ GitHub Actions is the publication path.
 2. Validate locally if needed.
 3. Bump `package.json.version` when you intend to publish.
 4. Open a PR against `main`.
-5. After merge, run the publish workflow.
+5. Merge to `main`.
 
 Published tags use:
 
@@ -185,4 +185,4 @@ Published tags use:
 v<package.json.version>
 ```
 
-The release workflow fails if that tag already exists.
+If the tag already exists, the publish workflow skips release creation.
