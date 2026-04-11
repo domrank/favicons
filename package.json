@@ -1,0 +1,17 @@
+{
+  "name": "favicons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Domain favicon collection",
+  "scripts": {
+    "collection": "node ./src/cli.js",
+    "validate": "node ./src/cli.js validate",
+    "sizes": "node ./src/cli.js sizes",
+    "release": "node ./src/cli.js release",
+    "release-sample": "node ./src/cli.js release-sample"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
