@@ -4,7 +4,7 @@ This repository publishes favicon snapshots keyed by domain.
 
 - `main` contains the collector, the canonical domain list, and GitHub Actions workflows.
 - `release` contains generated snapshot files only.
-- tags such as `v0.1.0` are the immutable public release identifiers.
+- tags such as `v0.1.1` are the immutable public release identifiers.
 - pushes to `main` publish a new tag and matching GitHub Release when `package.json.version` is new.
 
 ## How To Use
@@ -17,14 +17,14 @@ For the simplest case, use the canonical PNG path for each domain:
 icons/<first-char>/<domain>/favicon.png
 ```
 
-Examples for `github.com` at tag `v0.1.0`:
+Examples for `github.com` at tag `v0.1.1`:
 
 ```text
-https://cdn.jsdelivr.net/gh/<owner>/<repo>@v0.1.0/icons/g/github.com/favicon.png
-https://raw.githubusercontent.com/<owner>/<repo>/v0.1.0/icons/g/github.com/favicon.png
+https://cdn.jsdelivr.net/gh/domrank/favicons@v0.1.1/icons/g/github.com/favicon.png
+https://raw.githubusercontent.com/domrank/favicons/v0.1.1/icons/g/github.com/favicon.png
 ```
 
-The shard directory is the first character of the normalized host name, lowercased. If the first character is not alphanumeric, use `_`.
+The shard directory is the first character of the normalized host name, lowercased.
 
 Examples:
 
@@ -50,10 +50,10 @@ icons/<first-char>/<domain>/
 Examples for `github.com`:
 
 ```text
-https://cdn.jsdelivr.net/gh/<owner>/<repo>@v0.1.0/icons/g/github.com/manifest.json
-https://cdn.jsdelivr.net/gh/<owner>/<repo>@v0.1.0/icons/g/github.com/favicon.svg
-https://cdn.jsdelivr.net/gh/<owner>/<repo>@v0.1.0/icons/g/github.com/favicon.ico
-https://cdn.jsdelivr.net/gh/<owner>/<repo>@v0.1.0/icons/g/github.com/favicon.ico.32.png
+https://cdn.jsdelivr.net/gh/domrank/favicons@v0.1.1/icons/g/github.com/manifest.json
+https://cdn.jsdelivr.net/gh/domrank/favicons@v0.1.1/icons/g/github.com/favicon.svg
+https://cdn.jsdelivr.net/gh/domrank/favicons@v0.1.1/icons/g/github.com/favicon.ico
+https://cdn.jsdelivr.net/gh/domrank/favicons@v0.1.1/icons/g/github.com/favicon.ico.32.png
 ```
 
 Use `manifest.json` when you need exact file names, sizes, origins, or aliases.
@@ -63,15 +63,15 @@ Use `manifest.json` when you need exact file names, sizes, origins, or aliases.
 If you want to enumerate the published domains instead of constructing paths yourself, start from:
 
 ```text
-https://cdn.jsdelivr.net/gh/<owner>/<repo>@v0.1.0/index.json
-https://raw.githubusercontent.com/<owner>/<repo>/v0.1.0/index.json
+https://cdn.jsdelivr.net/gh/domrank/favicons@v0.1.1/index.json
+https://raw.githubusercontent.com/domrank/favicons/v0.1.1/index.json
 ```
 
 The published index looks like:
 
 ```json
 {
-  "tag": "v0.1.0",
+  "tag": "v0.1.1",
   "exported_at": "2026-04-11T08:00:00Z",
   "domain_count": 74,
   "domains": {
@@ -132,17 +132,12 @@ Edit `input/domains.txt` directly.
 Example:
 
 ```text
-airbnb.com
-
-cncf.io
-- gitlab.cncf.io
-- landscape.cncf.io
+google.com
+- docs.google.com
+- drive.google.com
 ```
 
 Rules:
-
-- passing `--domain <parent-host>` includes that parent host and its listed subdomains
-- passing `--domain <subdomain-host>` includes only that subdomain
 
 ### Validate
 
@@ -153,18 +148,24 @@ npm run validate
 
 ### Local Preview
 
-Build the full snapshot locally:
+`npm run release` builds the full snapshot that GitHub Actions publishes. You can run it locally, but it may take a long time because it downloads the full domain set:
 
 ```bash
 npm run release
 # or: make release
 ```
 
-Build a smaller local preview snapshot from the first 5 parent domains:
+For faster local testing, use `npm run release-sample`, which downloads only the first 5 parent domains:
 
 ```bash
 npm run release-sample
 # or: make release-sample
+```
+
+To test one or more hosts that are already listed in `input/domains.txt`, use:
+
+```bash
+npm run collection -- release --domain github.com --domain google.com
 ```
 
 Both commands clean and rebuild `dist/`.
@@ -186,3 +187,5 @@ v<package.json.version>
 ```
 
 If the tag already exists, the publish workflow skips release creation.
+
+If a previously published domain fails to download during publish, the workflow keeps that domain's previous snapshot. If a newly added domain fails and no previous snapshot exists for it, the publish step fails.

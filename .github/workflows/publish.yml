@@ -1,4 +1,4 @@
-name: Publish Release Snapshot
+name: Publish Snapshot
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: publish-release
+  group: publish
   cancel-in-progress: false
 
 jobs:
@@ -53,9 +53,26 @@ jobs:
         if: steps.snapshot.outputs.should_publish == 'true'
         run: npm run validate
 
+      - name: Prepare previous release snapshot
+        if: steps.snapshot.outputs.should_publish == 'true'
+        env:
+          PREVIOUS_RELEASE_DIR: .previous-release
+          RELEASE_BRANCH: release
+        run: |
+          set -euo pipefail
+
+          rm -rf "${PREVIOUS_RELEASE_DIR}"
+          mkdir -p "${PREVIOUS_RELEASE_DIR}"
+
+          if git fetch --depth=1 origin "${RELEASE_BRANCH}:refs/remotes/origin/${RELEASE_BRANCH}"; then
+            git archive "refs/remotes/origin/${RELEASE_BRANCH}" | tar -x -C "${PREVIOUS_RELEASE_DIR}"
+          else
+            echo "No existing release branch found."
+          fi
+
       - name: Build collection
         if: steps.snapshot.outputs.should_publish == 'true'
-        run: npm run release
+        run: npm run collection -- release --fallback-root .previous-release
 
       - name: Verify staged metadata
         if: steps.snapshot.outputs.should_publish == 'true'
@@ -134,7 +151,7 @@ jobs:
 
           gh release create "${TAG}" \
             --verify-tag \
-            --title "Release ${TAG}" \
+            --title "${TAG}" \
             --notes "Published snapshot ${TAG}."
 
       - name: Write summary
