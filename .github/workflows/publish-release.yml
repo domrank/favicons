@@ -1,0 +1,127 @@
+name: Publish Release Snapshot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Resolve snapshot inputs
+        id: snapshot
+        run: |
+          set -euo pipefail
+
+          git fetch --force --tags origin
+          release_version="$(node --input-type=module -e "import { readPackageVersion } from './src/export.js'; console.log(await readPackageVersion());")"
+          tag="v${release_version}"
+          release_dir="dist"
+
+          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+            echo "tag already exists: ${tag}" >&2
+            exit 1
+          fi
+
+          echo "release_version=${release_version}" >>"$GITHUB_OUTPUT"
+          echo "tag=${tag}" >>"$GITHUB_OUTPUT"
+          echo "release_dir=${release_dir}" >>"$GITHUB_OUTPUT"
+
+      - name: Validate domains input
+        run: npm run validate
+
+      - name: Build collection
+        run: npm run release
+
+      - name: Verify staged metadata
+        env:
+          EXPECTED_TAG: ${{ steps.snapshot.outputs.tag }}
+          RELEASE_DIR: ${{ steps.snapshot.outputs.release_dir }}
+        run: |
+          set -euo pipefail
+
+          staged_tag="$(node --input-type=module -e "import { readFileSync } from 'node:fs'; const index = JSON.parse(readFileSync(process.env.RELEASE_DIR + '/index.json', 'utf8')); console.log(index.tag);")"
+          if [ "${staged_tag}" != "${EXPECTED_TAG}" ]; then
+            echo "staged tag mismatch: expected ${EXPECTED_TAG}, got ${staged_tag}" >&2
+            exit 1
+          fi
+
+      - name: Upload staged release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-tree-${{ steps.snapshot.outputs.tag }}
+          path: ${{ steps.snapshot.outputs.release_dir }}
+          retention-days: 7
+
+      - name: Publish release branch and tag
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_BRANCH: release
+          TAG: ${{ steps.snapshot.outputs.tag }}
+          RELEASE_DIR: ${{ steps.snapshot.outputs.release_dir }}
+        run: |
+          set -euo pipefail
+
+          publish_dir="$(mktemp -d)"
+          trap 'rm -rf "${publish_dir}"' EXIT
+
+          git init "${publish_dir}" >/dev/null
+          cd "${publish_dir}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          if git fetch --depth=1 origin "${RELEASE_BRANCH}:refs/remotes/origin/${RELEASE_BRANCH}"; then
+            git checkout -B "${RELEASE_BRANCH}" "refs/remotes/origin/${RELEASE_BRANCH}"
+          else
+            git checkout --orphan "${RELEASE_BRANCH}"
+          fi
+
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "${GITHUB_WORKSPACE}/${RELEASE_DIR}/." .
+
+          git add -A
+          if git diff --cached --quiet; then
+            git commit --allow-empty -m "Release ${TAG}"
+          else
+            git commit -m "Release ${TAG}"
+          fi
+
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "tag already exists locally: ${TAG}" >&2
+            exit 1
+          fi
+
+          git tag -a "${TAG}" -m "Release ${TAG}"
+          git push origin "${RELEASE_BRANCH}"
+          git push origin "refs/tags/${TAG}"
+
+      - name: Write summary
+        env:
+          TAG: ${{ steps.snapshot.outputs.tag }}
+        run: |
+          {
+            echo "## Published Snapshot"
+            echo
+            echo "- Branch: \`release\`"
+            echo "- Tag: \`${TAG}\`"
+            echo "- Index: \`https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${TAG}/index.json\`"
+          } >>"$GITHUB_STEP_SUMMARY"
