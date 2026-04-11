@@ -1155,6 +1155,29 @@ function compareTuple(left, right) {
   return 0;
 }
 
+function representativePngSortKey(asset) {
+  const primary = asset.links.length > 0 ? orderedSources(asset)[0] : { origin: "" };
+  const maxSize = asset.sizes.length > 0 ? Math.max(...asset.sizes) : -1;
+  return [
+    originRank(primary.origin || ""),
+    asset.derivedFromIco ? 1 : 0,
+    -maxSize,
+    asset.file.toLowerCase(),
+    asset.url,
+  ];
+}
+
+function selectRepresentativePng(assets) {
+  const pngAssets = assets.filter((asset) => asset.ext === ".png");
+  if (pngAssets.length === 0) {
+    return null;
+  }
+  return [...pngAssets].sort((left, right) => compareSortKeys(
+    representativePngSortKey(left),
+    representativePngSortKey(right),
+  ))[0];
+}
+
 function assignAssetFilenames(domain, assets) {
   const usedNames = new Set();
   for (const asset of assets) {
@@ -1199,6 +1222,14 @@ async function writeFolderManifest(folder, domain, assets) {
   await fs.writeFile(folderManifestPath(folder), `${formatManifestJson(manifest)}\n`, "utf8");
 }
 
+async function writeRepresentativePng(folder, domain, assets) {
+  const representative = selectRepresentativePng(assets);
+  if (!representative) {
+    return;
+  }
+  await writeBytesIfChanged(path.join(folder, "favicon.png"), representative.data);
+}
+
 async function saveDomainAssets(domain, assets, outputDir) {
   const folder = targetFolder(outputDir, domain);
   await cleanupFlatFiles(outputDir, domain);
@@ -1207,6 +1238,7 @@ async function saveDomainAssets(domain, assets, outputDir) {
   for (const asset of assets) {
     await writeBytesIfChanged(path.join(folder, asset.file), asset.data);
   }
+  await writeRepresentativePng(folder, domain, assets);
   await writeFolderManifest(folder, domain, assets);
   return folder;
 }
