@@ -11,6 +11,8 @@ bbc.com
 bing.com
 booking.com
 box.com
+casio.com
+chatgpt.com
 cncf.io
 - landscape.cncf.io
 cnn.com
@@ -29,26 +31,38 @@ ebay.com
 etsy.com
 expedia.com
 facebook.com
+github.blog
 github.com
 gitlab.com
 google.com
+- play.google.com
 hulu.com
 icloud.com
 ikea.com
 instagram.com
 intel.com
 js.org
+jsdelivr.net
+kakaocorp.com
+kt.com
 librewiki.net
 linkedin.com
 live.com
+mediawiki.org
 medium.com
 meta.com
 microsoft.com
 namu.wiki
+naver.com
+- cafe.naver.com
+- dict.naver.com
+- map.naver.com
+- terms.naver.com
 netflix.com
 nintendo.com
 nvidia.com
-nyt.com
+nytimes.com
+openai.com
 oracle.com
 pandora.com
 paypal.com
@@ -56,6 +70,7 @@ pinterest.com
 playstation.com
 reddit.com
 redhat.com
+samsung.com
 shopify.com
 slack.com
 snapchat.com
@@ -71,11 +86,20 @@ time.is
 twitch.tv
 twitter.com
 uber.com
+unpkg.com
 vimeo.com
 walmart.com
 weather.com
 whatsapp.com
+wikidata.org
+wikimedia.org
+- commons.wikimedia.org
+- developer.wikimedia.org
+- meta.wikimedia.org
+- wikitech.wikimedia.org
+wikimediafoundation.org
 wikipedia.org
+wiktionary.org
 wise.com
 xbox.com
 yahoo.com
