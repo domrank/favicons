@@ -1,0 +1,47 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:30:28Z",
+  "domain": "etsy.com",
+  "icons": [
+    {
+      "file": "favicon.20.png",
+      "origin": "root",
+      "url": "https://etsy.com/favicon.ico",
+      "sizes": [20]
+    },
+    {
+      "file": "gstatic.57.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fetsy.com&size=64",
+      "sizes": [57],
+      "aliases": [
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fetsy.com&size=128"
+        },
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fetsy.com&size=256"
+        }
+      ]
+    },
+    {
+      "file": "gstatic.48.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fetsy.com&size=48",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.32.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fetsy.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fetsy.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}

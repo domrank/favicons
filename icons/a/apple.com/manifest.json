@@ -1,0 +1,65 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:29:45Z",
+  "domain": "apple.com",
+  "icons": [
+    {
+      "file": "favicon.ico",
+      "origin": "root",
+      "url": "https://apple.com/favicon.ico",
+      "sizes": [16, 32, 64]
+    },
+    {
+      "file": "favicon.ico.64.png",
+      "origin": "root",
+      "url": "https://apple.com/favicon.ico",
+      "sizes": [64]
+    },
+    {
+      "file": "favicon.ico.32.png",
+      "origin": "root",
+      "url": "https://apple.com/favicon.ico",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico.16.png",
+      "origin": "root",
+      "url": "https://apple.com/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "gstatic.64.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fapple.com&size=64",
+      "sizes": [64],
+      "aliases": [
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fapple.com&size=128"
+        },
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fapple.com&size=256"
+        }
+      ]
+    },
+    {
+      "file": "gstatic.48.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fapple.com&size=48",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.32.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fapple.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fapple.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}

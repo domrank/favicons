@@ -1,0 +1,99 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:31:22Z",
+  "domain": "spotify.com",
+  "icons": [
+    {
+      "file": "favicon.ico",
+      "origin": "html",
+      "url": "https://open.spotifycdn.com/cdn/images/favicon.0f31d2ea.ico",
+      "sizes": [16, 32, 48]
+    },
+    {
+      "file": "favicon.ico.48.png",
+      "origin": "html",
+      "url": "https://open.spotifycdn.com/cdn/images/favicon.0f31d2ea.ico",
+      "sizes": [48]
+    },
+    {
+      "file": "favicon.32.png",
+      "origin": "html",
+      "url": "https://open.spotifycdn.com/cdn/images/favicon32.b64ecc03.png",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico.32.png",
+      "origin": "html",
+      "url": "https://open.spotifycdn.com/cdn/images/favicon.0f31d2ea.ico",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.16.png",
+      "origin": "html",
+      "url": "https://open.spotifycdn.com/cdn/images/favicon16.1c487bff.png",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.ico.16.png",
+      "origin": "html",
+      "url": "https://open.spotifycdn.com/cdn/images/favicon.0f31d2ea.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.128.png",
+      "origin": "root",
+      "url": "https://spotify.com/favicon.png",
+      "sizes": [128]
+    },
+    {
+      "file": "favicon.b26b7e43.ico",
+      "origin": "root",
+      "url": "https://spotify.com/favicon.ico",
+      "sizes": [16, 32]
+    },
+    {
+      "file": "favicon.ico.32.b26b7e43.png",
+      "origin": "root",
+      "url": "https://spotify.com/favicon.ico",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico.16.b26b7e43.png",
+      "origin": "root",
+      "url": "https://spotify.com/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "gstatic.48.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fspotify.com&size=48",
+      "sizes": [48],
+      "aliases": [
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fspotify.com&size=64"
+        },
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fspotify.com&size=128"
+        },
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fspotify.com&size=256"
+        }
+      ]
+    },
+    {
+      "file": "gstatic.32.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fspotify.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fspotify.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}

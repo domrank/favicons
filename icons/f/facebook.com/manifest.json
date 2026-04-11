@@ -1,0 +1,91 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:30:32Z",
+  "domain": "facebook.com",
+  "icons": [
+    {
+      "file": "favicon.ico",
+      "origin": "html",
+      "url": "https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico",
+      "sizes": [16, 32, 60],
+      "aliases": [
+        {
+          "origin": "root",
+          "url": "https://facebook.com/favicon.ico"
+        }
+      ]
+    },
+    {
+      "file": "favicon.ico.60.png",
+      "origin": "html",
+      "url": "https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico",
+      "sizes": [60],
+      "aliases": [
+        {
+          "origin": "root",
+          "url": "https://facebook.com/favicon.ico"
+        }
+      ]
+    },
+    {
+      "file": "favicon.ico.32.png",
+      "origin": "html",
+      "url": "https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico",
+      "sizes": [32],
+      "aliases": [
+        {
+          "origin": "root",
+          "url": "https://facebook.com/favicon.ico"
+        }
+      ]
+    },
+    {
+      "file": "favicon.ico.16.png",
+      "origin": "html",
+      "url": "https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico",
+      "sizes": [16],
+      "aliases": [
+        {
+          "origin": "root",
+          "url": "https://facebook.com/favicon.ico"
+        }
+      ]
+    },
+    {
+      "file": "gstatic.144.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Ffacebook.com&size=256",
+      "sizes": [144]
+    },
+    {
+      "file": "gstatic.128.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Ffacebook.com&size=128",
+      "sizes": [128]
+    },
+    {
+      "file": "gstatic.64.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Ffacebook.com&size=64",
+      "sizes": [64]
+    },
+    {
+      "file": "gstatic.48.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Ffacebook.com&size=48",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.32.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Ffacebook.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Ffacebook.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}

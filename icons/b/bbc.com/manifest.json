@@ -1,0 +1,115 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:29:47Z",
+  "domain": "bbc.com",
+  "icons": [
+    {
+      "file": "favicon.svg",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/safari-pinned-tab.svg",
+      "sizes": [512]
+    },
+    {
+      "file": "favicon.180.png",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/apple-touch-icon.png",
+      "sizes": [180]
+    },
+    {
+      "file": "favicon.ico",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/favicon.ico",
+      "sizes": [16, 32, 48]
+    },
+    {
+      "file": "favicon.ico.48.png",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/favicon.ico",
+      "sizes": [48]
+    },
+    {
+      "file": "favicon.32.png",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/favicon-32x32.png",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico.32.png",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/favicon.ico",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.16.png",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/favicon-16x16.png",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.ico.16.png",
+      "origin": "html",
+      "url": "https://static.files.bbci.co.uk/bbcdotcom/web/20260401-100641-27b89b8af6-2.44.0-3/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.9e0220ab.ico",
+      "origin": "root",
+      "url": "https://bbc.com/favicon.ico",
+      "sizes": [16, 32, 48]
+    },
+    {
+      "file": "favicon.ico.48.9e0220ab.png",
+      "origin": "root",
+      "url": "https://bbc.com/favicon.ico",
+      "sizes": [48]
+    },
+    {
+      "file": "favicon.ico.32.9e0220ab.png",
+      "origin": "root",
+      "url": "https://bbc.com/favicon.ico",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico.16.9e0220ab.png",
+      "origin": "root",
+      "url": "https://bbc.com/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "gstatic.180.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fbbc.com&size=256",
+      "sizes": [180]
+    },
+    {
+      "file": "gstatic.128.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fbbc.com&size=128",
+      "sizes": [128]
+    },
+    {
+      "file": "gstatic.64.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fbbc.com&size=64",
+      "sizes": [64]
+    },
+    {
+      "file": "gstatic.48.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fbbc.com&size=48",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.32.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fbbc.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fbbc.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:30:59Z",
+  "domain": "nintendo.com",
+  "icons": [
+    {
+      "file": "favicon.180.png",
+      "origin": "html",
+      "url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/apple-touch-icon.png",
+      "sizes": [180]
+    },
+    {
+      "file": "favicon.ico",
+      "origin": "html",
+      "url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/favicon.ico",
+      "sizes": [16, 32, 48]
+    },
+    {
+      "file": "favicon.ico.48.png",
+      "origin": "html",
+      "url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/favicon.ico",
+      "sizes": [48]
+    },
+    {
+      "file": "favicon.32.png",
+      "origin": "html",
+      "url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/favicon-32x32.png",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico.32.png",
+      "origin": "html",
+      "url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/favicon.ico",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.16.png",
+      "origin": "html",
+      "url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/favicon-16x16.png",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.ico.16.png",
+      "origin": "html",
+      "url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.98b39de7.ico",
+      "origin": "root",
+      "url": "https://nintendo.com/favicon.ico",
+      "sizes": [16, 32]
+    },
+    {
+      "file": "favicon.ico.32.98b39de7.png",
+      "origin": "root",
+      "url": "https://nintendo.com/favicon.ico",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico.16.98b39de7.png",
+      "origin": "root",
+      "url": "https://nintendo.com/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "gstatic.180.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fnintendo.com&size=256",
+      "sizes": [180]
+    },
+    {
+      "file": "gstatic.128.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fnintendo.com&size=128",
+      "sizes": [128]
+    },
+    {
+      "file": "gstatic.64.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fnintendo.com&size=64",
+      "sizes": [64]
+    },
+    {
+      "file": "gstatic.48.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fnintendo.com&size=48",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.32.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fnintendo.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fnintendo.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}

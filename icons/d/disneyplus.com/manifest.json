@@ -1,0 +1,73 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:30:22Z",
+  "domain": "disneyplus.com",
+  "icons": [
+    {
+      "file": "favicon.svg",
+      "origin": "html",
+      "url": "https://static-assets.bamgrid.com/product/disneyplus/favicons/mask-icon-aurora.86b2f302cf50180b25ddd8835041b1c3.svg",
+      "sizes": [934]
+    },
+    {
+      "file": "favicon.180.png",
+      "origin": "html",
+      "url": "https://static-assets.bamgrid.com/product/disneyplus/favicons/disPlus-favicon-180x180.7d56f648dc95f591721935193bc827cb.png",
+      "sizes": [180],
+      "aliases": [
+        {
+          "origin": "gstatic",
+          "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fdisneyplus.com&size=256"
+        }
+      ]
+    },
+    {
+      "file": "favicon.96.png",
+      "origin": "html",
+      "url": "https://static-assets.bamgrid.com/product/disneyplus/favicons/favicon_dis_48x48_@2X.2eebc912779d4f2ee8d9c6204d443ab6.png",
+      "sizes": [96]
+    },
+    {
+      "file": "favicon.ico",
+      "origin": "root",
+      "url": "https://disneyplus.com/favicon.ico",
+      "sizes": [48]
+    },
+    {
+      "file": "favicon.ico.48.png",
+      "origin": "root",
+      "url": "https://disneyplus.com/favicon.ico",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.128.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fdisneyplus.com&size=128",
+      "sizes": [128]
+    },
+    {
+      "file": "gstatic.64.jpg",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fdisneyplus.com&size=64",
+      "sizes": [64]
+    },
+    {
+      "file": "gstatic.48.jpg",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fdisneyplus.com&size=48",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.32.jpg",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fdisneyplus.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.jpg",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fdisneyplus.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}

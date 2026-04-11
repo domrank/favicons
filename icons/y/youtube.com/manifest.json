@@ -1,0 +1,91 @@
+{
+  "manifest_version": 4,
+  "updated_at": "2026-04-11T09:31:53Z",
+  "domain": "youtube.com",
+  "icons": [
+    {
+      "file": "favicon.144.png",
+      "origin": "html",
+      "url": "https://www.youtube.com/s/desktop/2f549df7/img/favicon_144x144.png",
+      "sizes": [144]
+    },
+    {
+      "file": "favicon.96.png",
+      "origin": "html",
+      "url": "https://www.youtube.com/s/desktop/2f549df7/img/favicon_96x96.png",
+      "sizes": [96]
+    },
+    {
+      "file": "favicon.48.png",
+      "origin": "html",
+      "url": "https://www.youtube.com/s/desktop/2f549df7/img/favicon_48x48.png",
+      "sizes": [48]
+    },
+    {
+      "file": "favicon.32.png",
+      "origin": "html",
+      "url": "https://www.youtube.com/s/desktop/2f549df7/img/favicon_32x32.png",
+      "sizes": [32]
+    },
+    {
+      "file": "favicon.ico",
+      "origin": "html",
+      "url": "https://www.youtube.com/s/desktop/2f549df7/img/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.ico.16.png",
+      "origin": "html",
+      "url": "https://www.youtube.com/s/desktop/2f549df7/img/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.e6ba7f5d.ico",
+      "origin": "root",
+      "url": "https://youtube.com/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "favicon.ico.16.e6ba7f5d.png",
+      "origin": "root",
+      "url": "https://youtube.com/favicon.ico",
+      "sizes": [16]
+    },
+    {
+      "file": "gstatic.144.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fyoutube.com&size=256",
+      "sizes": [144]
+    },
+    {
+      "file": "gstatic.128.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fyoutube.com&size=128",
+      "sizes": [128]
+    },
+    {
+      "file": "gstatic.64.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fyoutube.com&size=64",
+      "sizes": [64]
+    },
+    {
+      "file": "gstatic.48.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fyoutube.com&size=48",
+      "sizes": [48]
+    },
+    {
+      "file": "gstatic.32.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fyoutube.com&size=32",
+      "sizes": [32]
+    },
+    {
+      "file": "gstatic.16.png",
+      "origin": "gstatic",
+      "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=https%3A%2F%2Fyoutube.com&size=16",
+      "sizes": [16]
+    }
+  ]
+}
