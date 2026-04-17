@@ -8,10 +8,19 @@
     "collection": "node ./src/cli.js",
     "validate": "node ./src/cli.js validate",
     "sizes": "node ./src/cli.js sizes",
+    "site": "rm -rf dist/site-assets && vite build --config vite.config.js",
+    "site-preview": "vite --host 127.0.0.1 --port 4173 --config vite.config.js",
     "release": "node ./src/cli.js release",
-    "release-sample": "node ./src/cli.js release-sample"
+    "release-sample": "node ./src/cli.js release-sample",
+    "test": "node ./src/test-domain-parsing.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "vite": "^8.0.8"
+  },
+  "dependencies": {
+    "@mdi/js": "^7.4.47"
   }
 }

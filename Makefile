@@ -1,15 +1,22 @@
-.PHONY: validate
+.PHONY: validate release release-sample sizes site site-preview preview
+
 validate:
 	npm run validate
 
-.PHONY: release
 release:
 	npm run release
 
-.PHONY: release-sample
 release-sample:
 	npm run release-sample
 
-.PHONY: sizes
 sizes:
 	npm run sizes
+
+site:
+	npm run site
+
+site-preview:
+	npm run site-preview
+
+preview: release-sample
+	npm run site-preview

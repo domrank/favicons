@@ -3,11 +3,34 @@
 This repository publishes favicon snapshots keyed by domain.
 
 - `main` contains the collector, the canonical domain list, and GitHub Actions workflows.
-- `release` contains generated snapshot files only.
+- `gh-pages` contains generated snapshot files and the published catalog site.
 - tags such as `v0.1.1` are the immutable public release identifiers.
 - pushes to `main` publish a new tag and matching GitHub Release when `package.json.version` is new.
 
 ## How To Use
+
+Browse the published catalog at:
+
+```text
+https://domrank.github.io/favicons/
+```
+
+The catalog provides search, pagination, and direct links to each domain's representative PNG and manifest.
+
+For local development, build `dist/` first and then start the Vite dev server:
+
+```bash
+npm run release-sample
+npm run site-preview
+```
+
+That serves the catalog at `http://127.0.0.1:4173/`. Site code uses Vite hot reload, and changes under `dist/` trigger a full page reload.
+
+You can also use:
+
+```bash
+make preview
+```
 
 ### Representative PNG
 
@@ -162,6 +185,13 @@ npm run release-sample
 # or: make release-sample
 ```
 
+To browse the local catalog after either build, run:
+
+```bash
+npm run site-preview
+# or: make site-preview
+```
+
 To test one or more hosts that are already listed in `input/domains.txt`, use:
 
 ```bash
@@ -188,4 +218,4 @@ v<package.json.version>
 
 If the tag already exists, the publish workflow skips release creation.
 
-If a previously published domain fails to download during publish, the workflow keeps that domain's previous snapshot. If a newly added domain fails and no previous snapshot exists for it, the publish step fails.
+If a previously published domain fails to download during publish, the workflow keeps that domain's previous snapshot from `gh-pages`. If a newly added domain fails and no previous snapshot exists for it, the publish step fails.

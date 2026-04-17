@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  pages: write
 
 concurrency:
   group: publish
@@ -16,6 +18,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    outputs:
+      should_publish: ${{ steps.snapshot.outputs.should_publish }}
+      tag: ${{ steps.snapshot.outputs.tag }}
 
     steps:
       - name: Check out repository
@@ -53,21 +58,21 @@ jobs:
         if: steps.snapshot.outputs.should_publish == 'true'
         run: npm run validate
 
-      - name: Prepare previous release snapshot
+      - name: Prepare previous published snapshot
         if: steps.snapshot.outputs.should_publish == 'true'
         env:
           PREVIOUS_RELEASE_DIR: .previous-release
-          RELEASE_BRANCH: release
+          PUBLISH_BRANCH: gh-pages
         run: |
           set -euo pipefail
 
           rm -rf "${PREVIOUS_RELEASE_DIR}"
           mkdir -p "${PREVIOUS_RELEASE_DIR}"
 
-          if git fetch --depth=1 origin "${RELEASE_BRANCH}:refs/remotes/origin/${RELEASE_BRANCH}"; then
-            git archive "refs/remotes/origin/${RELEASE_BRANCH}" | tar -x -C "${PREVIOUS_RELEASE_DIR}"
+          if git fetch --depth=1 origin "${PUBLISH_BRANCH}:refs/remotes/origin/${PUBLISH_BRANCH}"; then
+            git archive "refs/remotes/origin/${PUBLISH_BRANCH}" | tar -x -C "${PREVIOUS_RELEASE_DIR}"
           else
-            echo "No existing release branch found."
+            echo "No existing publish branch found."
           fi
 
       - name: Build collection
@@ -88,57 +93,50 @@ jobs:
             exit 1
           fi
 
-      - name: Upload staged release artifact
+      - name: Build catalog site
         if: steps.snapshot.outputs.should_publish == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-tree-${{ steps.snapshot.outputs.tag }}
-          path: ${{ steps.snapshot.outputs.release_dir }}
-          retention-days: 7
+        run: npm run site
 
-      - name: Publish release branch and tag
+      - name: Publish gh-pages branch and tag
         if: steps.snapshot.outputs.should_publish == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_BRANCH: release
+          PAGES_BRANCH: gh-pages
           TAG: ${{ steps.snapshot.outputs.tag }}
-          RELEASE_DIR: ${{ steps.snapshot.outputs.release_dir }}
         run: |
           set -euo pipefail
 
-          publish_dir="$(mktemp -d)"
-          trap 'rm -rf "${publish_dir}"' EXIT
+          pages_dir="$(mktemp -d)"
+          trap 'rm -rf "${pages_dir}"' EXIT
 
-          git init "${publish_dir}" >/dev/null
-          cd "${publish_dir}"
+          git init "${pages_dir}" >/dev/null
+          cd "${pages_dir}"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
-          if git fetch --depth=1 origin "${RELEASE_BRANCH}:refs/remotes/origin/${RELEASE_BRANCH}"; then
-            git checkout -B "${RELEASE_BRANCH}" "refs/remotes/origin/${RELEASE_BRANCH}"
+          if git fetch --depth=1 origin "${PAGES_BRANCH}:refs/remotes/origin/${PAGES_BRANCH}"; then
+            git checkout -B "${PAGES_BRANCH}" "refs/remotes/origin/${PAGES_BRANCH}"
           else
-            git checkout --orphan "${RELEASE_BRANCH}"
+            git checkout --orphan "${PAGES_BRANCH}"
           fi
 
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a "${GITHUB_WORKSPACE}/${RELEASE_DIR}/." .
+          cp -a "${GITHUB_WORKSPACE}/dist/." .
 
           git add -A
           if git diff --cached --quiet; then
-            git commit --allow-empty -m "Release ${TAG}"
+            git commit --allow-empty -m "Publish ${TAG}"
           else
-            git commit -m "Release ${TAG}"
+            git commit -m "Publish ${TAG}"
           fi
-
           if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
             echo "tag already exists locally: ${TAG}" >&2
             exit 1
           fi
-
           git tag -a "${TAG}" -m "Release ${TAG}"
-          git push origin "${RELEASE_BRANCH}"
+          git push origin "${PAGES_BRANCH}"
           git push origin "refs/tags/${TAG}"
 
       - name: Create GitHub release
@@ -153,6 +151,16 @@ jobs:
             --verify-tag \
             --title "${TAG}" \
             --notes "Published snapshot ${TAG}."
+
+      - name: Configure GitHub Pages
+        if: steps.snapshot.outputs.should_publish == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: steps.snapshot.outputs.should_publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
       - name: Write summary
         env:
@@ -169,8 +177,24 @@ jobs:
 
             echo "## Published Snapshot"
             echo
-            echo "- Branch: \`release\`"
+            echo "- Branch: \`gh-pages\`"
             echo "- Tag: \`${TAG}\`"
             echo "- Release: \`https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}\`"
             echo "- Index: \`https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${TAG}/index.json\`"
+            echo "- Catalog: \`https://domrank.github.io/favicons/\`"
           } >>"$GITHUB_STEP_SUMMARY"
+
+  deploy-pages:
+    if: needs.publish.outputs.should_publish == 'true'
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

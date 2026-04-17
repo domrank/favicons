@@ -1179,7 +1179,14 @@ function selectRepresentativePng(assets) {
   if (pngAssets.length === 0) {
     return null;
   }
-  return [...pngAssets].sort((left, right) => compareSortKeys(
+
+  const largePngAssets = pngAssets.filter((asset) => {
+    const maxSize = asset.sizes.length > 0 ? Math.max(...asset.sizes) : -1;
+    return maxSize >= 48;
+  });
+  const candidates = largePngAssets.length > 0 ? largePngAssets : pngAssets;
+
+  return [...candidates].sort((left, right) => compareSortKeys(
     representativePngSortKey(left),
     representativePngSortKey(right),
   ))[0];

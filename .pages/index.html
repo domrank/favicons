@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Favicons Catalog</title>
+    <style>
+      :root {
+        --bg: #f7f3ea;
+        --panel: rgba(255, 252, 247, 0.82);
+        --panel-strong: rgba(255, 252, 247, 0.96);
+        --ink: #1c1712;
+        --muted: #6d6257;
+        --line: rgba(28, 23, 18, 0.12);
+        --accent: #0b6bcb;
+        --accent-soft: rgba(11, 107, 203, 0.12);
+        --shadow: 0 18px 48px rgba(48, 38, 23, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 202, 124, 0.25), transparent 34%),
+          radial-gradient(circle at top right, rgba(11, 107, 203, 0.18), transparent 28%),
+          linear-gradient(180deg, #fbf8f2, var(--bg));
+        font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+      }
+
+      body {
+        padding: 32px 20px 48px;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .hero {
+        margin-bottom: 24px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--panel);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+      }
+
+      .lede {
+        margin: 0;
+        max-width: 760px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .hero-links,
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .pill,
+      .meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--panel-strong);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.92rem;
+      }
+
+      .pill:hover {
+        border-color: rgba(11, 107, 203, 0.3);
+        background: rgba(255, 255, 255, 0.98);
+      }
+
+      .controls,
+      .table-shell {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--panel);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        padding: 18px 20px;
+      }
+
+      .search {
+        min-width: min(100%, 320px);
+        flex: 1 1 320px;
+      }
+
+      .search input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--ink);
+        font: inherit;
+      }
+
+      .summary {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .table-shell {
+        overflow: hidden;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        text-align: left;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      tbody tr:hover {
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      .preview {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(244, 235, 219, 0.95));
+        object-fit: contain;
+        padding: 8px;
+      }
+
+      .domain {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .domain strong {
+        font-size: 1rem;
+      }
+
+      .path,
+      .hint {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .link-row,
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .inline-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .inline-link:hover {
+        text-decoration: underline;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      .table-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 20px;
+      }
+
+      .pager {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button {
+        cursor: pointer;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--ink);
+        font: inherit;
+      }
+
+      button[disabled] {
+        cursor: default;
+        opacity: 0.45;
+      }
+
+      button.active {
+        border-color: rgba(11, 107, 203, 0.24);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .empty {
+        padding: 40px 20px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 18px 12px 32px;
+        }
+
+        .hero,
+        .controls,
+        .table-footer {
+          padding: 16px;
+        }
+
+        th,
+        td {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <h1>Domain Favicon Catalog</h1>
+        <p class="lede">
+          Browse published favicons for <code>domrank/favicons</code>. Search domains, page through the catalog, open the representative PNG, or inspect the full per-domain manifest for other formats and sizes.
+        </p>
+        <div class="hero-links">
+          <a class="pill" href="/">Local site</a>
+          <a class="pill" href="/dist/index.json">Local index</a>
+          <a class="pill" href="/dist/index.json">Dist index</a>
+          <a class="pill" href="https://github.com/domrank/favicons/releases/tag/v0.1.3">Release v0.1.3</a>
+        </div>
+        <div class="meta">
+          <span class="meta-item">Release v0.1.3</span>
+          <span class="meta-item">Generated 2026-04-11T11:12:22Z</span>
+          <span class="meta-item">5 domains</span>
+        </div>
+      </section>
+
+      <section class="controls">
+        <label class="search">
+          <input id="search" type="search" placeholder="Search domains, for example github.com">
+        </label>
+        <div class="summary" id="summary"></div>
+      </section>
+
+      <section class="table-shell">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Domain</th>
+                <th>Links</th>
+                <th>Formats</th>
+                <th>PNG Sizes</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty" hidden>No matching domains.</div>
+        <div class="table-footer">
+          <div class="summary" id="page-summary"></div>
+          <div class="pager" id="pager"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const catalog = {"exportedAt":"2026-04-11T11:12:22Z","tag":"v0.1.3","entries":[{"domain":"airbnb.com","folder":"icons/a/airbnb.com","iconCount":14,"formats":["png","svg","ico","jpg"],"pngSizes":[16,32,48,64,76,120,128,152,180],"previewUrl":"/dist/icons/a/airbnb.com/favicon.png","rawPreviewUrl":"/dist/icons/a/airbnb.com/favicon.png","manifestUrl":"/dist/icons/a/airbnb.com/manifest.json","rawManifestUrl":"/dist/icons/a/airbnb.com/manifest.json"},{"domain":"alibaba.com","folder":"icons/a/alibaba.com","iconCount":8,"formats":["png","ico"],"pngSizes":[16,32,48,64,128,192],"previewUrl":"/dist/icons/a/alibaba.com/favicon.png","rawPreviewUrl":"/dist/icons/a/alibaba.com/favicon.png","manifestUrl":"/dist/icons/a/alibaba.com/manifest.json","rawManifestUrl":"/dist/icons/a/alibaba.com/manifest.json"},{"domain":"amazon.com","folder":"icons/a/amazon.com","iconCount":8,"formats":["png","ico"],"pngSizes":[16,24,32,48],"previewUrl":"/dist/icons/a/amazon.com/favicon.png","rawPreviewUrl":"/dist/icons/a/amazon.com/favicon.png","manifestUrl":"/dist/icons/a/amazon.com/manifest.json","rawManifestUrl":"/dist/icons/a/amazon.com/manifest.json"},{"domain":"apple.com","folder":"icons/a/apple.com","iconCount":8,"formats":["png","ico"],"pngSizes":[16,32,48,64],"previewUrl":"/dist/icons/a/apple.com/favicon.png","rawPreviewUrl":"/dist/icons/a/apple.com/favicon.png","manifestUrl":"/dist/icons/a/apple.com/manifest.json","rawManifestUrl":"/dist/icons/a/apple.com/manifest.json"},{"domain":"bbc.com","folder":"icons/b/bbc.com","iconCount":18,"formats":["png","svg","ico"],"pngSizes":[16,32,48,64,128,180],"previewUrl":"/dist/icons/b/bbc.com/favicon.png","rawPreviewUrl":"/dist/icons/b/bbc.com/favicon.png","manifestUrl":"/dist/icons/b/bbc.com/manifest.json","rawManifestUrl":"/dist/icons/b/bbc.com/manifest.json"}],"mode":"local"};
+      const searchInput = document.getElementById("search");
+      const summary = document.getElementById("summary");
+      const pageSummary = document.getElementById("page-summary");
+      const rowsNode = document.getElementById("rows");
+      const emptyNode = document.getElementById("empty");
+      const pagerNode = document.getElementById("pager");
+      let currentPage = 1;
+
+      function renderLinks(entry) {
+        return [
+          '<div class="link-row">',
+          `<a class="inline-link" href="${entry.previewUrl}">PNG</a>`,
+          `<a class="inline-link" href="${entry.rawPreviewUrl}">Raw PNG</a>`,
+          `<a class="inline-link" href="${entry.manifestUrl}">Manifest</a>`,
+          `<a class="inline-link" href="${entry.rawManifestUrl}">Raw manifest</a>`,
+          "</div>",
+        ].join("");
+      }
+
+      function renderChips(values, emptyText) {
+        if (!values.length) {
+          return `<span class="hint">${emptyText}</span>`;
+        }
+        return '<div class="chips">' + values.map((value) => `<span class="chip">${value}</span>`).join("") + "</div>";
+      }
+
+      function filteredEntries() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (!query) {
+          return catalog.entries;
+        }
+        return catalog.entries.filter((entry) => entry.domain.toLowerCase().includes(query));
+      }
+
+      function totalPages(entries) {
+        return Math.max(1, Math.ceil(entries.length / 25));
+      }
+
+      function renderPager(total, page) {
+        pagerNode.innerHTML = "";
+        const prev = document.createElement("button");
+        prev.textContent = "Previous";
+        prev.disabled = page <= 1;
+        prev.addEventListener("click", () => {
+          currentPage -= 1;
+          render();
+        });
+        pagerNode.appendChild(prev);
+
+        const windowStart = Math.max(1, page - 2);
+        const windowEnd = Math.min(total, page + 2);
+        for (let value = windowStart; value <= windowEnd; value += 1) {
+          const button = document.createElement("button");
+          button.textContent = String(value);
+          button.className = value === page ? "active" : "";
+          button.addEventListener("click", () => {
+            currentPage = value;
+            render();
+          });
+          pagerNode.appendChild(button);
+        }
+
+        const next = document.createElement("button");
+        next.textContent = "Next";
+        next.disabled = page >= total;
+        next.addEventListener("click", () => {
+          currentPage += 1;
+          render();
+        });
+        pagerNode.appendChild(next);
+      }
+
+      function render() {
+        const entries = filteredEntries();
+        const pages = totalPages(entries);
+        currentPage = Math.min(currentPage, pages);
+        const start = (currentPage - 1) * 25;
+        const visible = entries.slice(start, start + 25);
+
+        summary.textContent = `${entries.length} matching domain${entries.length === 1 ? "" : "s"}`;
+        pageSummary.textContent = entries.length === 0
+          ? "No results"
+          : `Showing ${start + 1}-${start + visible.length} of ${entries.length}`;
+
+        rowsNode.innerHTML = visible.map((entry) => [
+          "<tr>",
+          `<td><img class="preview" src="${entry.previewUrl}" alt="" loading="lazy"></td>`,
+          "<td>",
+          '<div class="domain">',
+          `<strong>${entry.domain}</strong>`,
+          `<span class="path">${entry.folder}</span>`,
+          `<span class="hint">${entry.iconCount} files in manifest</span>`,
+          "</div>",
+          "</td>",
+          `<td>${renderLinks(entry)}</td>`,
+          `<td>${renderChips(entry.formats, "No formats")}</td>`,
+          `<td>${renderChips(entry.pngSizes, "No PNG sizes")}</td>`,
+          "</tr>",
+        ].join("")).join("");
+
+        const hasResults = visible.length > 0;
+        emptyNode.hidden = hasResults;
+        rowsNode.parentElement.hidden = !hasResults;
+        renderPager(pages, currentPage);
+      }
+
+      searchInput.addEventListener("input", () => {
+        currentPage = 1;
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

@@ -7,12 +7,14 @@ airbnb.com
 alibaba.com
 amazon.com
 apple.com
+- apps.apple.com
 bbc.com
 bing.com
 booking.com
 box.com
 casio.com
 chatgpt.com
+claude.com
 cloudflare.com
 cncf.io
 - landscape.cncf.io
@@ -34,9 +36,15 @@ expedia.com
 facebook.com
 figma.com
 github.blog
+github.careers
 github.com
+- docs.github.com
+- enterprise.github.com
+- pages.github.com
+githubstatus.com
 gitlab.com
 google.com
+- cloud.google.com
 - play.google.com
 hulu.com
 icloud.com
@@ -57,16 +65,20 @@ meta.ai
 meta.com
 metacareers.com
 microsoft.com
+- learn.microsoft.com
 namu.wiki
 naver.com
 - cafe.naver.com
 - dict.naver.com
+- land.naver.com
 - map.naver.com
+- pay.naver.com
 - terms.naver.com
 netflix.com
 nexon.com
 nintendo.com
 notion.com
+npmjs.com
 nvidia.com
 nytimes.com
 openai.com
@@ -96,6 +108,7 @@ twitch.tv
 twitter.com
 uber.com
 unpkg.com
+velog.io
 vercel.com
 vimeo.com
 walmart.com
